@@ -1,0 +1,10 @@
+qweather:
+  key: ""  # 免费key，不填则用fallback模拟数据
+
+database:
+  path: "data/weather.db"
+
+feishu:
+  app_id: ""
+  app_secret: ""
+  chat_id: ""

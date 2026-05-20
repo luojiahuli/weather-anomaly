@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+httpx
+pandas
+numpy
+pydantic<2
+python-dotenv
