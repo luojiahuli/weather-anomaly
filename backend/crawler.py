@@ -129,6 +129,8 @@ def generate_mock_weather(city: dict) -> dict:
         "city_code": city["city_code"],
         "city_name": city["city_name"],
         "province": city["province"],
+        "lat": city.get("lat", 0),
+        "lon": city.get("lon", 0),
         "date": datetime.now().strftime("%Y-%m-%d"),
         "temp_max": temp_max,
         "temp_min": temp_min,

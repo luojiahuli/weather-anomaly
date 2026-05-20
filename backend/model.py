@@ -241,12 +241,14 @@ class WeatherAnomalyDetector:
         for city in latest:
             city_code = city.get("city_code", "")
             anomaly = anomaly_codes.get(city_code)
+            # 优先从city_meta获取坐标
+            city_meta = next((c for c in CITY_LIST if c["city_code"] == city_code), {})
             cities_data.append({
                 "city_code": city_code,
                 "city_name": city.get("city_name", ""),
                 "province": city.get("province", ""),
-                "lat": city.get("lat", 0),
-                "lon": city.get("lon", 0),
+                "lat": city.get("lat") or city_meta.get("lat", 0),
+                "lon": city.get("lon") or city_meta.get("lon", 0),
                 "temp": city.get("temp_avg"),
                 "temp_max": city.get("temp_max"),
                 "temp_min": city.get("temp_min"),

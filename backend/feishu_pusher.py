@@ -40,10 +40,17 @@ async def get_tenant_access_token(app_id: str, app_secret: str) -> Optional[str]
     return None
 
 
-async def send_message(token: str, chat_id: str, msg_type: str, content: dict) -> bool:
+async def send_message(token: str, chat_id: str, msg_type: str, content) -> bool:
     """发送消息到飞书群"""
     try:
+        import json as json_module
         async with httpx.AsyncClient(timeout=30) as client:
+            # content 必须是 JSON 字符串
+            if isinstance(content, dict):
+                content_str = json_module.dumps(content)
+            else:
+                content_str = content
+
             resp = await client.post(
                 f"{FEISHU_API}/im/v1/messages",
                 headers={
@@ -54,7 +61,7 @@ async def send_message(token: str, chat_id: str, msg_type: str, content: dict) -
                 json={
                     "receive_id": chat_id,
                     "msg_type": msg_type,
-                    "content": content,
+                    "content": content_str,
                 }
             )
             if resp.status_code == 200:

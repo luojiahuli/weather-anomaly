@@ -158,7 +158,8 @@ def get_latest_weather() -> list[dict]:
     conn = get_connection()
     cur = conn.cursor()
     rows = cur.execute("""
-        SELECT w.* FROM daily_weather w
+        SELECT w.*, c.lat, c.lon FROM daily_weather w
+        LEFT JOIN city_master c ON w.city_code = c.city_code
         INNER JOIN (
             SELECT city_code, MAX(date) as max_date
             FROM daily_weather
